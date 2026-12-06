@@ -30,7 +30,7 @@ class Settings:
 
 def load_settings() -> Settings:
     return Settings(
-        app_name=_env("APP_NAME", "Starter Service"),
+        app_name=_env("APP_NAME", "Трекер спільних витрат"),
         app_env=_env("APP_ENV", "local"),
         host=_env("APP_HOST", "127.0.0.1"),
         port=int(_env("APP_PORT", "8000")),
