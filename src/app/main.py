@@ -4,7 +4,7 @@ from fastapi import FastAPI, HTTPException, Response
 
 from app import __version__
 from app.config import settings
-from app.models import Item, ItemCreate
+from app.models import Item, ItemCreate, ItemStatus
 from app.storage import storage
 
 app = FastAPI(title=settings.app_name, version=__version__)
