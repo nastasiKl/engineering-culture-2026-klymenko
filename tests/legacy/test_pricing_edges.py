@@ -70,10 +70,10 @@ def test_spring_promo_applies_only_above_300():
 def test_national_delivery_is_not_free_at_exactly_800():
     items = [{"price": 800, "quantity": 1}]
 
-    assert calculate_order_total(items, "regular", None, "national") == 860.0
+    assert calculate_order_total(items, "guest", None, "national") == 860.0
 
 
 def test_national_delivery_is_free_above_800():
     items = [{"price": 801, "quantity": 1}]
 
-    assert calculate_order_total(items, "regular", None, "national") == 801.0
+    assert calculate_order_total(items, "guest", None, "national") == 801.0
