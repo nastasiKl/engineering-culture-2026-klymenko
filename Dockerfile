@@ -1,5 +1,7 @@
 FROM python:3.12-slim
 
+LABEL org.opencontainers.image.source="https://github.com/nastasiKl/engineering-culture-2026-klymenko"
+
 WORKDIR /app
 
 # Ставимо зафіксовані залежності окремим шаром, щоб зміни коду не скидали кеш.
