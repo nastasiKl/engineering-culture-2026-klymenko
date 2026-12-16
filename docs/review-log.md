@@ -1,0 +1,4 @@
+# Журнал рев’ю
+
+- [PR #16: рефакторинг цін](https://github.com/herasymchuk-15/engineering-culture-2026-herasymchuk/pull/16) — залишила три пропозиції: описати тип позиції через `TypedDict`, надати знижкам іменовані поля та додати тест сумісності для невідомого регіону.
+- [PR #4: часткове оновлення запису](https://github.com/LyahovchukSergiy/engineering-culture-2026-template/pull/4) — залишила три inline-коментарі: [використати схему часткового оновлення](https://github.com/LyahovchukSergiy/engineering-culture-2026-template/pull/4/changes#r4952505680), [повертати 404 для відсутнього ID](https://github.com/LyahovchukSergiy/engineering-culture-2026-template/pull/4/changes#r4952513939) та [оновлювати запис через публічний метод сховища](https://github.com/LyahovchukSergiy/engineering-culture-2026-template/pull/4/changes#r4952526317).
