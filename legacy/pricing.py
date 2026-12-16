@@ -5,17 +5,23 @@
 """
 
 from collections.abc import Iterable
-from typing import Any
+from typing import Any, NamedTuple
+
+
+class DiscountRates(NamedTuple):
+    high_rate: float
+    mid_rate: float
+
 
 BULK_QUANTITY_THRESHOLD = 10
 BULK_DISCOUNT_RATE = 0.05
 
 HIGH_ORDER_THRESHOLD = 1000
 MID_ORDER_THRESHOLD = 500
-CUSTOMER_DISCOUNTS: dict[str, tuple[float, float]] = {
-    "regular": (0.1, 0.05),
-    "vip": (0.15, 0.1),
-    "staff": (0.2, 0.15),
+CUSTOMER_DISCOUNTS: dict[str, DiscountRates] = {
+    "regular": DiscountRates(high_rate=0.1, mid_rate=0.05),
+    "vip": DiscountRates(high_rate=0.15, mid_rate=0.1),
+    "staff": DiscountRates(high_rate=0.2, mid_rate=0.15),
 }
 
 WELCOME_PROMO_CODE = "WELCOME"
@@ -51,11 +57,10 @@ def _apply_customer_discount(total: float, customer_type: str) -> float:
     if rates is None:
         return total
 
-    high_rate, mid_rate = rates
     if total > HIGH_ORDER_THRESHOLD:
-        return total - total * high_rate
+        return total - total * rates.high_rate
     if total > MID_ORDER_THRESHOLD:
-        return total - total * mid_rate
+        return total - total * rates.mid_rate
     return total
 
 
