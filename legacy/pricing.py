@@ -35,6 +35,7 @@ LOCAL_DELIVERY_COST = 0
 NATIONAL_DELIVERY_COST = 60
 INTERNATIONAL_DISCOUNTED_DELIVERY_COST = 100
 INTERNATIONAL_BASE_DELIVERY_COST = 150
+FREE_DELIVERY_COST = 0
 
 
 def _calculate_subtotal(items: Iterable[dict[str, Any]]) -> float:
@@ -76,7 +77,7 @@ def _calculate_delivery(total: float, region: str) -> float:
     if region == "local":
         return LOCAL_DELIVERY_COST
     if region == "national":
-        return 0 if total > FREE_DELIVERY_THRESHOLD else NATIONAL_DELIVERY_COST
+        return FREE_DELIVERY_COST if total > FREE_DELIVERY_THRESHOLD else NATIONAL_DELIVERY_COST
 
     # Усі регіони, крім local і national, рахуються як міжнародні (поведінка оригіналу).
     if total > FREE_DELIVERY_THRESHOLD:
