@@ -91,6 +91,10 @@ def calculate_order_total(
     promo_code: str | None,
     region: str,
 ) -> float:
+    """Calculate the order total using bulk, customer, promo, then delivery rules.
+
+    The returned total is rounded to two decimal places and never below zero.
+    """
     total = _calculate_subtotal(items)
     total = _apply_customer_discount(total, customer_type)
     total = _apply_promo_code(total, promo_code)
