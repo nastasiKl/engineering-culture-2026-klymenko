@@ -77,3 +77,15 @@ def test_national_delivery_is_free_above_800():
     items = [{"price": 801, "quantity": 1}]
 
     assert calculate_order_total(items, "guest", None, "national") == 801.0
+
+
+def test_staff_customer_gets_twenty_percent_discount_above_1000():
+    items = [{"price": 1100, "quantity": 1}]
+
+    assert calculate_order_total(items, "staff", None, "local") == 880.0
+
+
+def test_spring_promo_subtracts_fifty_when_eligible():
+    items = [{"price": 400, "quantity": 1}]
+
+    assert calculate_order_total(items, "guest", "SPRING", "local") == 350.0
