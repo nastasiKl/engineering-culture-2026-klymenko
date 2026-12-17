@@ -33,7 +33,7 @@ curl http://127.0.0.1:8000/health
 ## Запуск з релізу
 
 ```bash
-docker run --rm -p 8000:8000 ghcr.io/nastasikl/engineering-culture-2026-klymenko:v0.1.0
+docker run --rm -p 8000:8000 -e APP_ENV=production ghcr.io/nastasikl/engineering-culture-2026-klymenko:v0.1.1
 ```
 
 Після запуску сервіс доступний за адресою `http://127.0.0.1:8000`.
