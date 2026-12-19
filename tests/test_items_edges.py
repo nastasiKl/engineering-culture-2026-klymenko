@@ -23,3 +23,14 @@ def test_create_item_with_empty_title_returns_validation_error():
     response = client.post("/items", json={"title": ""})
 
     assert response.status_code == 422
+
+
+def test_create_item_with_overlong_description_returns_validation_error():
+    storage.clear()
+
+    response = client.post(
+        "/items",
+        json={"title": "Спільна покупка", "description": "x" * 2001},
+    )
+
+    assert response.status_code == 422
