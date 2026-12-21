@@ -2,7 +2,7 @@
 
 ## Статус
 
-Прийнято. Запис додано в межах pull request: посилання буде внесено після створення PR.
+Запропоновано в [PR #30](https://github.com/nastasiKl/engineering-culture-2026-klymenko/pull/30).
 
 ## Контекст
 
