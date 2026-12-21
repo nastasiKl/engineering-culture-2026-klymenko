@@ -2,7 +2,7 @@
 
 ## Статус
 
-Запропоновано в [PR #30](https://github.com/nastasiKl/engineering-culture-2026-klymenko/pull/30).
+Прийнято в [PR #30](https://github.com/nastasiKl/engineering-culture-2026-klymenko/pull/30).
 
 ## Контекст
 
